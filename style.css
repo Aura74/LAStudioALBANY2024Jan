@@ -47,9 +47,11 @@
     #83e2ff 96.96%
   );
 }
-.movingIcon {
-  height: 100px !important;
-  width: auto;
+
+.avatarIMG {
+  border-radius: 50%;
+  max-height: 70px;
+  max-width: 70px;
 }
 
 #laH1St {
