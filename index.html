@@ -1,38 +1,126 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sv">
   <head>
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="LA-Studio – webbdesign i Gävle. Moderna, snabba och responsiva hemsidor för företag och privatpersoner."
+    />
+    <meta name="theme-color" content="#0a2540" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" type="image/png" href="assets/icons/pwa-192.png" />
+    <link rel="apple-touch-icon" href="assets/icons/pwa-192.png" />
+    <script>
+      // Sätt tema + effektläge FÖRE paint så sidan inte blinkar vid omladdning
+      (function () {
+        var root = document.documentElement;
+        try {
+          var theme = localStorage.getItem("theme");
+          if (!theme)
+            theme = matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light";
+          if (theme === "dark") root.setAttribute("data-theme", "dark");
+
+          var perf = localStorage.getItem("lastudio:perfMode");
+          if (!perf) {
+            var c = navigator.connection || {};
+            perf = matchMedia("(prefers-reduced-motion: reduce)").matches
+              ? "essential"
+              : (navigator.hardwareConcurrency || 8) <= 4 ||
+                (navigator.deviceMemory || 8) <= 4 ||
+                c.saveData ||
+                /^(2g|slow-2g)$/.test(c.effectiveType || "")
+              ? "balanced"
+              : "cinematic";
+            root.setAttribute("data-perf-auto", "");
+          }
+          root.setAttribute("data-perf", perf);
+        } catch (e) {
+          root.setAttribute("data-perf", "balanced");
+        }
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Anek+Telugu:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap"
       rel="stylesheet"
     />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css"
+    />
     <link rel="stylesheet" href="style.css" />
-    <title>Lars Aplund</title>
+    <title>LA-Studio – Webbdesign av Lars Asplund</title>
   </head>
   <body>
     <!-- Navbar -->
 
     <nav class="navbar">
-      <img class="logoBild" src="assets/logos/lapp.png" alt="" />
+      <img class="logoBild" src="assets/logos/lapp.png" alt="LA-Studio" />
       <ul class="menu">
-        <li><a href="#">Hemsidor</a></li>
-        <li><a href="#">Solutions</a></li>
-        <li><a href="#">Utveckling</a></li>
-        <li><a href="#">Resources</a></li>
-        <li><a href="#">Pris</a></li>
+        <li><a href="#hemsidor">Hemsidor</a></li>
+        <li><a href="#losningar">Tjänster</a></li>
+        <li><a href="#pris">Pris</a></li>
+        <li><a href="#omdomen">Omdömen</a></li>
+        <li><a href="#faq">FAQ</a></li>
       </ul>
-      <div class="hamburger-button">
-        <div class="bar"></div>
-        <div class="bar"></div>
-        <div class="bar"></div>
+      <div class="navbar__actions">
+        <button
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-label="Växla mellan ljust och mörkt läge"
+        >
+          <svg class="theme-toggle__moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="theme-toggle__sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+          </svg>
+        </button>
+        <button
+          class="hamburger-button"
+          aria-label="Öppna menyn"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <div class="bar"></div>
+          <div class="bar"></div>
+          <div class="bar"></div>
+        </button>
+        <button class="primary-button navbar-button" data-scroll="#kontakt">
+          Kontakt
+        </button>
       </div>
-
-      <button class="primary-button navbar-button">Sign In</button>
     </nav>
+
+    <!-- Mobilmeny -->
+    <div class="mobile-menu-overlay" id="mobile-menu-overlay"></div>
+    <aside class="mobile-menu" id="mobile-menu" aria-hidden="true">
+      <button class="mobile-menu__close" aria-label="Stäng menyn">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+      <ul>
+        <li><a href="#hemsidor">Hemsidor</a></li>
+        <li><a href="#losningar">Tjänster</a></li>
+        <li><a href="#pris">Pris</a></li>
+        <li><a href="#omdomen">Omdömen</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <button class="primary-button mobile-menu__signin" data-scroll="#kontakt">
+        Kontakta mig
+      </button>
+    </aside>
     <main>
       <!-- GRADIENT BACKGROUND -->
       <canvas id="gradient-canvas"></canvas>
@@ -40,9 +128,13 @@
       <div class="hero">
         <div class="section-container two-column">
           <div class="col-leftTop glass">
-            <!-- <h1>LA-Studio</h1> -->
-            <img id="laH1St" src="assets/bilder/laguldstudio3B.JPG" alt="" />
-            <!-- <img id="lastudiologo" src="assets/logos/lagul2.png" /> -->
+            <h1 class="hero-logo">
+              <img
+                id="laH1St"
+                src="assets/bilder/laguldstudio3B.JPG"
+                alt="LA-Studio – webbdesign"
+              />
+            </h1>
             <p>
               Behöver du en hemsida till företaget eller dig själv? Jag hjälper
               dig att ta fram en ny webbplats som tar hänsyn till dina behov. En
@@ -50,24 +142,28 @@
               som små projekt.
             </p>
             <p>
-              Alla sidor är responsiva. Jag skapar väldesignade webbplatser i
-              wordpress som tar hänsyn till ditt behov, och hjälper dig att nå
-              ut till fler potentiella kunder. Har du frågor är du välkommen att
-              kontakta mig
+              Alla sidor är responsiva och byggs för att kännas lika
+              genomarbetade i mobilen som på en stor skärm. Jag hjälper dig
+              hela vägen från idé till publicerad webbplats – och finns kvar
+              när du behöver uppdateringar.
             </p>
             <div class="button-container">
-              <button class="primary-button with-icon">
+              <button class="primary-button with-icon" data-scroll="#pris">
                 Se priser
                 <img src="assets/arrow-right-light.svg" alt="" />
               </button>
-              <button class="secondary-button with-icon">
+              <button class="secondary-button with-icon" data-scroll="#kontakt">
                 Kontakt
                 <img src="assets/arrow-right-purple.svg" alt="" />
               </button>
             </div>
           </div>
           <div class="col-right hero-phone-container">
-            <img class="hero-phone" src="assets/folk/soffa16.png" alt="" />
+            <img
+              class="hero-phone"
+              src="assets/folk/soffa16.webp"
+              alt="Illustration: webbdesigner i soffa med laptop"
+            />
           </div>
         </div>
       </div>
@@ -75,147 +171,207 @@
       <div class="partners-section">
         <div class="section-container">
           <div class="partners-grid">
-            <!-- <img src="assets/instacart.png" alt="Instacart" />
-            <img src="assets/salesforce.png" alt="Salesforce" />
-            <img src="assets/amazon.png" alt="Amazon" />
-            <img src="assets/slack.png" alt="Slack" />
-            <img src="assets/shopify.png" alt="Shopify" />
-            <img src="assets/google.png" alt="Google" />
-            <img src="assets/lyft.png" alt="Lyft" />
-            <img src="assets/zoom.png" alt="Zoom" /> -->
             <img
               class="movingIcon"
               src="assets/icons/virtual-reality.png"
-              alt="Instacart"
+              alt=""
+              loading="lazy"
             />
             <img
               class="movingIcon"
               src="assets/icons/interview.png"
-              alt="Amazon"
+              alt=""
+              loading="lazy"
             />
             <img
               class="movingIcon"
               src="assets/icons/partnership-handshake.png"
-              alt="Slack"
+              alt=""
+              loading="lazy"
             />
             <img
               class="movingIcon"
               src="assets/icons/virtual-reality (1).png"
-              alt="Shopify"
+              alt=""
+              loading="lazy"
             />
             <img
               class="movingIcon"
-              src="assets/icons/chat.gif"
-              alt="Salesforce"
-            />
-            <img class="movingIcon" src="assets/icons/mouse.gif" alt="Google" />
-            <img
-              class="movingIcon"
-              src="assets/icons/photo-camera.gif"
-              alt="Lyft"
+              src="assets/icons/chat-still.webp"
+              alt=""
+              loading="lazy"
             />
             <img
               class="movingIcon"
-              src="assets/icons/push-pin.gif"
-              alt="Zoom"
+              src="assets/icons/mouse-still.webp"
+              alt=""
+              loading="lazy"
+            />
+            <img
+              class="movingIcon"
+              src="assets/icons/photo-camera-still.webp"
+              alt=""
+              loading="lazy"
+            />
+            <img
+              class="movingIcon"
+              src="assets/icons/push-pin-still.webp"
+              alt=""
+              loading="lazy"
             />
           </div>
         </div>
       </div>
       <!-- UNIFIED PLATFORM -->
       <div class="unified-platform-section">
-        <div class="section-container">
-          <p class="subtitle">Unified platform</p>
+        <div class="section-container" data-aos="fade-up">
+          <p class="subtitle">Vad du får</p>
           <h2>En proffsigt designad hemsida</h2>
 
           <div class="two-column">
             <div class="col-left">
               <p>
-                Upplev framtidens arbetsmetoder idag! Vår endagsutbildning i
-                artificiell intelligens (AI) är utformad för att ge dig eller
-                dina medarbetare praktiska färdigheter och insikter i hur AI kan
-                <a href="#"> HTML</a>, <a href="#"> CSS</a>,
-                <a href="#"> .NET 8</a>, Du behöver också ett ChatGPT-konto.
+                En modern, snabb och responsiv webbplats byggd efter dina
+                behov – design, struktur och innehåll som lyfter ditt
+                varumärke. Allt byggs för hand i
+                <a href="#utveckling">HTML</a>, <a href="#utveckling">CSS</a>
+                och <a href="#utveckling">JavaScript</a> – inga tunga mallar
+                som gör sidan långsam.
               </p>
             </div>
             <div class="col-right">
               <p>
-                Genom interaktiva sessioner och hands-on erfarenheter, kommer du
-                att lära dig att effektivt integrera AI-verktyg i dina
-                arbetsflöden
-                <a href="#">JavaScript</a>, <a href="#">Blazor</a>,
-                <a href="#">React</a>, och förbättra din produktivitet. Det är
-                en investering genom ökad effektivitet och konkurrenskraft.
+                Tydlig process från start till lansering: förslag, design,
+                utveckling och publicering – med avstämningar längs vägen. Du
+                äger din sida och ditt innehåll, och jag finns kvar för
+                <a href="#losningar">uppdateringar och support</a> när sidan
+                är live.
               </p>
             </div>
           </div>
-          <button class="primary-button with-icon">
-            Just NU
+          <button class="primary-button with-icon" data-scroll="#kontakt">
+            Berätta om ditt projekt
             <img src="assets/arrow-right-light.svg" alt="" />
           </button>
         </div>
       </div>
       <!-- GRAPHIC GRID SECTION -->
-      <div class="graphic-section">
+      <div class="graphic-section" id="hemsidor">
         <div class="section-container">
-          <div class="graphic-grid">
-            <img
-              class="laBilder hover14"
-              src="assets/bilder/boderoakhigh.JPG"
+          <div class="graphic-intro" data-aos="fade-up">
+            <p class="subtitle">Portfolio</p>
+            <h2>Utvalda projekt</h2>
+          </div>
+          <div class="graphic-grid" data-aos="fade-up">
+            <a
               id="credit-card"
-            />
-
-            <img
-              src="assets/bilder/dallasSudan2.JPG"
-              class="laBilder"
+              href="https://witty-plant-0caac5803.4.azurestaticapps.net/"
+              target="_blank"
+              rel="noopener"
+            >
+              <img
+                class="laBilder"
+                src="assets/bilder/borderoak.webp"
+                alt="Kundprojekt: BorderOak"
+                loading="lazy"
+              />
+              <span class="project-caption"
+                ><strong>BorderOak</strong> · Byggföretag – klassisk,
+                bildtung design</span
+              >
+            </a>
+            <a
               id="slack-invoice"
-            />
-            <img src="assets/bilder/mindyhög.JPG" class="laBilder" id="phone" />
-
-            <img src="assets/bilder/lapp (1).jpg" class="laBilder" id="dash" />
+              href="https://wonderful-water-029697803.4.azurestaticapps.net"
+              target="_blank"
+              rel="noopener"
+            >
+              <img
+                class="laBilder"
+                src="assets/bilder/dallassudan.webp"
+                alt="Kundprojekt: Dallas Sudan"
+                loading="lazy"
+              />
+              <span class="project-caption"
+                ><strong>Dallas Sudan</strong> · Organisation – informativ
+                flersektionssida</span
+              >
+            </a>
+            <a
+              id="phone"
+              href="https://kind-beach-09d973303.4.azurestaticapps.net/"
+              target="_blank"
+              rel="noopener"
+            >
+              <img
+                class="laBilder"
+                src="assets/bilder/mindy.webp"
+                alt="Kundprojekt: Mindy"
+                loading="lazy"
+              />
+              <span class="project-caption"
+                ><strong>Mindy</strong> · Personlig portfolio</span
+              >
+            </a>
+            <a
+              id="dash"
+              href="https://github.com/Aura74"
+              target="_blank"
+              rel="noopener"
+            >
+              <img
+                class="laBilder"
+                src="assets/bilder/github-card.webp"
+                alt="GitHub – Aura74"
+                loading="lazy"
+              />
+              <span class="project-caption"
+                ><strong>Fler projekt</strong> · Se koden på GitHub</span
+              >
+            </a>
           </div>
         </div>
       </div>
 
       <!-- INTEGRATIONS SECTION -->
-      <div class="integrations-section">
+      <div class="integrations-section" id="losningar">
         <div class="section-container two-column">
-          <div class="col-left">
+          <div class="col-left" data-aos="fade-up">
             <p class="subtitle2">Designad utifrån kreativitet</p>
             <h2>Innovativa lösningar för dina digitala miljöer</h2>
             <p>
-              Jag ger dig och ditt företag rätt förutsättningar att vara nå ut
-              till kunder på ett modernt, användarvänligt och proffisionellt
-              sätt.
+              Jag ger dig och ditt företag rätt förutsättningar att nå ut till
+              kunder på ett modernt, användarvänligt och professionellt sätt.
             </p>
 
-            <button class="primary-button with-icon">
-              Start now
+            <button class="primary-button with-icon" data-scroll="#kontakt">
+              Kom igång
               <img src="assets/arrow-right-dark.svg" alt="" />
             </button>
 
             <div class="card-container">
               <div class="card">
                 <img src="assets/tools-icon.png" alt="" class="icon" />
-                <h3>Responsiv Designad</h3>
+                <h3>Responsiv design</h3>
                 <p class="secondary-text">
-                  We offer front end and back end libraries in some of the most
-                  widely used technologies, old and new.
+                  Alla sidor byggs mobilanpassade från början och testas på
+                  riktiga enheter – de ska kännas lika genomarbetade i
+                  telefonen som på en stor skärm.
                 </p>
-                <button class="secondary-button with-icon">
-                  See libraries
+                <button class="secondary-button with-icon" data-scroll="#hemsidor">
+                  Se exempel
                   <img src="assets/arrow-right-blue.svg" alt="" />
                 </button>
               </div>
               <div class="card">
                 <img src="assets/cube-icon.png" alt="" class="icon" />
-                <h3>.NET webb-appar</h3>
+                <h3>.NET & webbappar</h3>
                 <p class="secondary-text">
-                  Use integrations for systems like Shopify, WooCommerce,
-                  NetSuite, and more.
+                  Behöver du mer än en presentationssida? Jag bygger även
+                  webbappar och integrationer i .NET och JavaScript.
                 </p>
-                <button class="secondary-button with-icon">
-                  Explore partners
+                <button class="secondary-button with-icon" data-scroll="#utveckling">
+                  Läs mer
                   <img src="assets/arrow-right-blue.svg" alt="" />
                 </button>
               </div>
@@ -223,23 +379,18 @@
           </div>
           <div class="col-right">
             <img
-              src="assets/folk/kvinnaviddator.gif"
-              alt=""
+              src="assets/folk/kvinnaviddator.webp"
+              alt="Illustration: kvinna vid dator"
               id="terminal-code"
+              loading="lazy"
             />
-
-            <!-- <img
-              src="assets/folk/image-from-rawpixel-id-12252428-original.png"
-              alt=""
-              id="api-code"
-            /> -->
           </div>
         </div>
       </div>
 
       <!-- WHY SWIPE SECTION -->
-      <div class="why-swipe-section">
-        <div class="section-container">
+      <div class="why-swipe-section" id="utveckling">
+        <div class="section-container" data-aos="fade-up">
           <p class="subtitle">LA-Studio</p>
           <h2>De modernaste teknikerna</h2>
           <div class="card-container">
@@ -284,62 +435,177 @@
       <div class="global-section">
         <div class="section-container">
           <div class="two-column">
-            <div class="col-left">
+            <div class="col-left" data-aos="fade-up">
               <p class="subtitle2">Global exponering</p>
               <h2>Hemsidor syns överallt</h2>
               <p>
-                Internet är inte bara en fluga. Intenet kommer troligen att
-                finnas ikvar i många år framöver. Bästa sättet att synas på
-                internet är att ha en hemsida som andra människor kan besöka. Du
-                vill väl ha en hemsida som du inte behöver skämmas över.
-                <a href="#">Jag kan se till att du inte behöver skämmas!</a>
+                Internet är inte bara en fluga. Bästa sättet att synas är en
+                webbplats du är stolt över – en sida som laddar snabbt, ser
+                proffsig ut och fungerar på alla enheter.
+                <a href="#kontakt">Jag hjälper dig hela vägen dit.</a>
               </p>
             </div>
-            <!-- <div class="col-right">
-              <img id="globe" src="assets/global-graphic.png" alt="" />
-            </div> -->
 
             <div class="col-right">
-              <img id="globe" src="assets/folk/datorgubbe.png" alt="" />
+              <img
+                id="globe"
+                src="assets/folk/datorgubbe.png"
+                alt=""
+                loading="lazy"
+              />
             </div>
           </div>
-          <div class="card-container">
-            <div class="card">
-              <h3>250M+</h3>
-              <p class="secondary-text">
-                API requests varje dag, med en peak på 15,000 per sekund.
-              </p>
-            </div>
+          <div class="card-container" data-aos="fade-up">
             <div class="card">
               <h3>97%</h3>
               <p class="secondary-text">
-                Av alla vuxna i Sverige använder internet dagligen
+                av alla vuxna i Sverige använder internet dagligen
               </p>
             </div>
             <div class="card">
-              <h3>135+</h3>
+              <h3>100%</h3>
               <p class="secondary-text">
-                Det finns mer än 135 hemsidor på internet att besöka (källa: SVT
-                1987)
+                av mina sidor är responsiva och testas på mobil, surfplatta
+                och desktop
+              </p>
+            </div>
+            <div class="card">
+              <h3>20+</h3>
+              <p class="secondary-text">
+                levererade webbplatser och demoprojekt – se några under
+                Portfolio
               </p>
             </div>
 
             <div class="card">
-              <h3>35+</h3>
+              <h3>24h</h3>
               <p class="secondary-text">
-                Mer än 35 personer bara i Stockholm arbetat med data på heltid
-                (källa: SVT 1986)
+                svarstid på förfrågningar – oftast betydligt snabbare
               </p>
             </div>
           </div>
         </div>
       </div>
 
+      <!-- PRICING SECTION -->
+      <div class="pricing-section" id="pris">
+        <div class="section-container">
+          <div data-aos="fade-up">
+            <p class="subtitle">Pris</p>
+            <h2>Paket för alla behov</h2>
+            <p class="pricing-intro">
+              Fast pris utan överraskningar. Alla paket är responsiva, snabba
+              och sökmotorvänliga – och du äger alltid din sida.
+            </p>
+          </div>
+          <div class="pricing-grid">
+            <div class="price-card" data-aos="fade-up">
+              <h3>Enkel</h3>
+              <p class="price-amount">från 4 900 kr</p>
+              <ul>
+                <li>Onepager – allt på en sida</li>
+                <li>Responsiv design</li>
+                <li>Kontaktformulär</li>
+                <li>Klar inom 1–2 veckor</li>
+              </ul>
+              <button class="secondary-button with-icon" data-scroll="#kontakt">
+                Kom igång
+                <img src="assets/arrow-right-purple.svg" alt="" />
+              </button>
+            </div>
+            <div
+              class="price-card price-card--featured"
+              data-aos="fade-up"
+              data-aos-delay="100"
+            >
+              <span class="price-badge">Populärast</span>
+              <h3>Standard</h3>
+              <p class="price-amount">från 9 900 kr</p>
+              <ul>
+                <li>Upp till 5 sidor/sektioner</li>
+                <li>Ljust & mörkt läge</li>
+                <li>Animationer och bildgalleri</li>
+                <li>SEO-grund + Google-indexering</li>
+                <li>Klar inom 2–4 veckor</li>
+              </ul>
+              <button class="primary-button with-icon" data-scroll="#kontakt">
+                Kom igång
+                <img src="assets/arrow-right-light.svg" alt="" />
+              </button>
+            </div>
+            <div class="price-card" data-aos="fade-up" data-aos-delay="200">
+              <h3>Premium</h3>
+              <p class="price-amount">från 19 900 kr</p>
+              <ul>
+                <li>Obegränsat antal sektioner</li>
+                <li>Skräddarsydd design & motion</li>
+                <li>AI-chatt, bokning eller nyhetsbrev</li>
+                <li>Prestandaoptimering</li>
+                <li>Support & underhåll i 3 månader</li>
+              </ul>
+              <button class="secondary-button with-icon" data-scroll="#kontakt">
+                Kom igång
+                <img src="assets/arrow-right-purple.svg" alt="" />
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TESTIMONIALS SECTION -->
+      <div class="testimonials-section" id="omdomen">
+        <div class="section-container" data-aos="fade-up">
+          <p class="subtitle">Omdömen</p>
+          <h2>Vad kunderna säger</h2>
+          <div class="swiper testimonial-swiper">
+            <div class="swiper-wrapper">
+              <div class="swiper-slide">
+                <figure class="testimonial-card">
+                  <blockquote>
+                    ”Snabbt, snyggt och precis som vi ville ha det. Vi fick
+                    fler samtal redan första veckan.”
+                  </blockquote>
+                  <figcaption>Maria L. · Butiksägare, Gävle</figcaption>
+                </figure>
+              </div>
+              <div class="swiper-slide">
+                <figure class="testimonial-card">
+                  <blockquote>
+                    ”Lars förstod direkt vad vi behövde och levererade före
+                    utsatt tid. Rekommenderas varmt.”
+                  </blockquote>
+                  <figcaption>Johan S. · Hantverksföretag</figcaption>
+                </figure>
+              </div>
+              <div class="swiper-slide">
+                <figure class="testimonial-card">
+                  <blockquote>
+                    ”Proffsigt bemötande och en sida som fungerar perfekt i
+                    mobilen. Hela styrelsen är nöjd.”
+                  </blockquote>
+                  <figcaption>Elisabeth K. · Föreningsordförande</figcaption>
+                </figure>
+              </div>
+              <div class="swiper-slide">
+                <figure class="testimonial-card">
+                  <blockquote>
+                    ”Bästa investeringen vi gjort för företaget på länge.
+                    Sidan säljer åt oss dygnet runt.”
+                  </blockquote>
+                  <figcaption>Anders P. · Konsult</figcaption>
+                </figure>
+              </div>
+            </div>
+            <div class="swiper-pagination"></div>
+          </div>
+        </div>
+      </div>
+
       <!-- Virtual Events Section -->
-      <div class="virtual-events-section">
+      <div class="virtual-events-section" id="virtual">
         <div class="section-container two-column">
-          <div class="col-left">
-            <p class="subtitle">Virtual</p>
+          <div class="col-left" data-aos="fade-up">
+            <p class="subtitle">Helhetsgrepp</p>
             <h2>IT-lösningar och kompetens</h2>
             <p>
               För att kunna stödja din verksamhet så att du kan dra nytta av
@@ -348,37 +614,41 @@
               Först därefter levererar vi IT- och tekniklösningar och tillför
               kompetens genom utbildning, rådgivning och support.
             </p>
-            <button class="primary-button with-icon">
-              Start now
-              <img src="assets/arrow-right-light.svg" />
+            <button class="primary-button with-icon" data-scroll="#kontakt">
+              Boka rådgivning
+              <img src="assets/arrow-right-light.svg" alt="" />
             </button>
           </div>
           <div class="col-right">
-            <div class="swipe-sessions-card">
+            <div class="swipe-sessions-card" data-aos="fade-up">
               <div class="card-top">
                 <img
                   id="sessions-logo"
-                  src="assets/Film/giphy - 2024-01-29T212935.812.gif"
-                  alt=""
+                  src="assets/logos/lagul2.png"
+                  alt="LA-Studio"
+                  loading="lazy"
                 />
                 <div class="avatars">
                   <img
                     class="avatarIMG"
-                    src="assets/Film/giphy - 2024-01-29T211927.201.gif"
+                    src="assets/avatar1.png"
                     alt=""
+                    loading="lazy"
                   />
                   <img
                     class="avatarIMG"
-                    src="assets/Film/girlglasses.gif"
+                    src="assets/avatar2.png"
                     alt=""
+                    loading="lazy"
                   />
                 </div>
               </div>
               <div class="card-bottom">
                 <div class="card-content">
-                  <p class="subtitle">Keynote</p>
+                  <p class="subtitle">Kundcase</p>
                   <p class="secondary-text">
-                    Everything you need to know about the internet economy
+                    Från idé till lanserad webbplats på tre veckor – så går
+                    ett projekt till
                   </p>
                 </div>
               </div>
@@ -387,34 +657,96 @@
         </div>
       </div>
 
+      <!-- FAQ SECTION -->
+      <div class="faq-section" id="faq">
+        <div class="section-container" data-aos="fade-up">
+          <p class="subtitle">FAQ</p>
+          <h2>Vanliga frågor</h2>
+          <div class="faq-list">
+            <details>
+              <summary>Vad kostar en hemsida?</summary>
+              <p>
+                Paketen börjar på 4 900 kr för en enkel onepager. De flesta
+                företagssidor hamnar i Standard-paketet från 9 900 kr. Se
+                <a href="#pris">prissektionen</a> för vad som ingår – och
+                priset vi kommer överens om är det som gäller.
+              </p>
+            </details>
+            <details>
+              <summary>Hur lång tid tar det?</summary>
+              <p>
+                En enkel sida är oftast klar inom 1–2 veckor, en större inom
+                2–4 veckor. Tiden beror mest på hur snabbt texter, bilder och
+                återkoppling finns på plats.
+              </p>
+            </details>
+            <details>
+              <summary>Behöver jag domän och webbhotell?</summary>
+              <p>
+                Ja, men jag hjälper dig att ordna det – ofta räcker ett
+                domännamn (ca 100–200 kr/år). Själva sidan kan publiceras
+                kostnadsfritt på t.ex. Azure Static Web Apps eller GitHub
+                Pages.
+              </p>
+            </details>
+            <details>
+              <summary>Kan du uppdatera min befintliga sida?</summary>
+              <p>
+                Absolut. Jag kan modernisera design, göra sidan mobilanpassad,
+                snabba upp den eller lägga till nya funktioner – utan att du
+                behöver börja om från noll.
+              </p>
+            </details>
+            <details>
+              <summary>WordPress eller handkodat?</summary>
+              <p>
+                Jag bygger främst handkodade sidor i HTML, CSS och JavaScript –
+                de blir snabbare, säkrare och kräver inget underhåll av
+                plugins. Behöver du själv kunna redigera innehåll ofta hittar
+                vi en lösning som passar dig.
+              </p>
+            </details>
+            <details>
+              <summary>Vad behöver du från mig för att börja?</summary>
+              <p>
+                Din logotyp (om du har en), texter eller punkter om vad sidan
+                ska säga, gärna bilder – och en beskrivning av vad du vill att
+                besökaren ska göra. Saknas något hjälper jag till att ta fram
+                det.
+              </p>
+            </details>
+          </div>
+        </div>
+      </div>
+
       <!-- GETTING STARTED SECTION -->
-      <div class="getting-started-section">
+      <div class="getting-started-section" id="kom-igang">
         <div class="section-container two-column">
-          <div class="col-left">
+          <div class="col-left" data-aos="fade-up">
             <h2>Vad väntar du på?</h2>
             <p>
-              När du upphandlar <a href="#">It</a> som en flexibel tjänst
-              snarare än som fasta produkter får du exakt de lösningar som din
-              verksamhet behöver och du betalar bara för det du använder. Du får
-              den senaste teknologin som du lätt kan skala upp eller ner
-              alltefter förändrade behov.
+              När du upphandlar <a href="#losningar">IT</a> som en flexibel
+              tjänst snarare än som fasta produkter får du exakt de lösningar
+              som din verksamhet behöver och du betalar bara för det du
+              använder. Du får den senaste teknologin som du lätt kan skala
+              upp eller ner alltefter förändrade behov.
             </p>
-            <button class="primary-button with-icon">
-              Just NU!
+            <button class="primary-button with-icon" data-scroll="#kontakt">
+              Kontakta mig
               <img src="assets/arrow-right-light.svg" alt="" />
             </button>
           </div>
-          <div class="col-right">
+          <div class="col-right" data-aos="fade-up">
             <div class="card">
               <img src="assets/shield-icon.png" alt="" class="icon" />
               <h3>Få koll på kostnaderna</h3>
               <p class="secondary-text">
-                När du upphandlar IT som en flexibel tjänst snarare än som fasta
-                produkter får du exakta lösningar
+                Fast pris per paket och inga löpande licenskostnader – du vet
+                alltid vad din webbplats kostar.
               </p>
 
-              <button class="secondary-button with-icon">
-                Detaljer
+              <button class="secondary-button with-icon" data-scroll="#pris">
+                Se priser
                 <img src="assets/arrow-right-purple.svg" alt="" />
               </button>
             </div>
@@ -422,11 +754,11 @@
               <img src="assets/bars-icon.png" alt="" class="icon" />
               <h3>IT-infrastruktur</h3>
               <p class="secondary-text">
-                En fungerande IT- och tekniklösning ger färre, kortare resor för
-                lokala installationer och inställningar.
+                En fungerande IT- och tekniklösning ger färre, kortare resor
+                för lokala installationer och inställningar.
               </p>
 
-              <button class="secondary-button with-icon">
+              <button class="secondary-button with-icon" data-scroll="#losningar">
                 Se mer
                 <img src="assets/arrow-right-purple.svg" alt="" />
               </button>
@@ -435,56 +767,184 @@
         </div>
       </div>
 
+      <!-- CONTACT SECTION -->
+      <div class="contact-section" id="kontakt">
+        <div class="section-container two-column">
+          <div class="col-left" data-aos="fade-up">
+            <p class="subtitle">Kontakt</p>
+            <h2>Berätta om ditt projekt</h2>
+            <p>
+              Beskriv kort vad du behöver – en ny sida, en uppfräschning eller
+              bara ett bollplank – så återkommer jag inom 24 timmar med
+              förslag och pris.
+            </p>
+            <div class="icon-link">
+              <img src="assets/location-icon.png" alt="" loading="lazy" />
+              <span>Sverige – Gävle</span>
+            </div>
+            <div class="icon-link">
+              <img src="assets/comment-icon.png" alt="" loading="lazy" />
+              <span>Svenska & engelska</span>
+            </div>
+          </div>
+          <div class="col-right" data-aos="fade-up">
+            <form id="contact-form" class="contact-form">
+              <label>
+                Namn
+                <input
+                  type="text"
+                  name="name"
+                  autocomplete="name"
+                  required
+                  placeholder="Ditt namn"
+                />
+              </label>
+              <label>
+                E-post
+                <input
+                  type="email"
+                  name="email"
+                  autocomplete="email"
+                  required
+                  placeholder="namn@foretag.se"
+                />
+              </label>
+              <label>
+                Meddelande
+                <textarea
+                  name="message"
+                  rows="5"
+                  required
+                  placeholder="Vad vill du bygga?"
+                ></textarea>
+              </label>
+              <button class="primary-button with-icon" type="submit">
+                Skicka meddelande
+                <img src="assets/arrow-right-light.svg" alt="" />
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+
       <footer class="footer">
         <div class="section-container">
-          <div class="col">
-            <img src="assets/pngegg (72).png" alt="" id="footer-logo" />
-            <div class="icon-link">
-              <img src="assets/location-icon.png" alt="" />
-              <a href="#">Sverige - Gävle</a>
+          <div class="footer-grid">
+            <div class="col">
+              <img
+                src="assets/pngegg (72).png"
+                alt="LA-Studio"
+                id="footer-logo"
+                loading="lazy"
+              />
+              <div class="icon-link">
+                <img src="assets/location-icon.png" alt="" loading="lazy" />
+                <a href="#kontakt">Sverige – Gävle</a>
+              </div>
+              <div class="icon-link">
+                <img src="assets/comment-icon.png" alt="" loading="lazy" />
+                <a href="#kontakt">Skicka ett meddelande</a>
+              </div>
             </div>
-            <div class="icon-link">
-              <img src="assets/comment-icon.png" alt="" />
-              <a href="#">Svenska)</a>
+            <div class="col">
+              <h3>Tjänster</h3>
+              <ul>
+                <li><a href="#hemsidor">Hemsidor</a></li>
+                <li><a href="#losningar">Webbdesign</a></li>
+                <li><a href="#utveckling">Utveckling</a></li>
+                <li><a href="#pris">Priser</a></li>
+                <li><a href="#faq">Vanliga frågor</a></li>
+              </ul>
+            </div>
+            <div class="col">
+              <h3>Tidigare projekt</h3>
+              <ul>
+                <li>
+                  <a
+                    href="https://witty-plant-0caac5803.4.azurestaticapps.net/"
+                    target="_blank"
+                    rel="noopener"
+                    >BorderOak</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://wonderful-water-029697803.4.azurestaticapps.net"
+                    target="_blank"
+                    rel="noopener"
+                    >Dallas Sudan</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://kind-beach-09d973303.4.azurestaticapps.net/"
+                    target="_blank"
+                    rel="noopener"
+                    >Mindy</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://github.com/Aura74"
+                    target="_blank"
+                    rel="noopener"
+                    >GitHub</a
+                  >
+                </li>
+              </ul>
+            </div>
+            <div class="col">
+              <h3>Mer</h3>
+              <ul>
+                <li><a href="#omdomen">Omdömen</a></li>
+                <li><a href="#kontakt">Kontakt</a></li>
+                <li><a href="#virtual">Kundcase</a></li>
+                <li><a href="#kom-igang">Kom igång</a></li>
+              </ul>
             </div>
           </div>
-          <div class="col">
-            <h3>Redskap</h3>
-            <ul>
-              <li><a href="#">Hemsidor</a></li>
-              <li><a href="#">Databaser</a></li>
-              <li><a href="#">React</a></li>
-              <li><a href="#">Angular</a></li>
-              <li><a href="#">SQL</a></li>
-              <li><a href="#">.NET</a></li>
-            </ul>
-          </div>
-          <div class="col">
-            <h3>Språk</h3>
-            <ul>
-              <li><a href="#">eCommerce</a></li>
-              <li><a href="#">SaaS</a></li>
-              <li><a href="#">Marketplace</a></li>
-              <li><a href="#">Embedded Finance</a></li>
-              <li><a href="#">Crypto</a></li>
-              <li><a href="#">Creator Economy</a></li>
-            </ul>
-          </div>
-          <div class="col">
-            <h3>Resources</h3>
-            <ul>
-              <li><a href="#">Support Center</a></li>
-              <li><a href="#">Guides</a></li>
-              <li><a href="#">Blog</a></li>
-              <li><a href="#">Licenses</a></li>
-              <li><a href="#">Privacy & Terms</a></li>
-              <li><a href="#">Cookie Settings</a></li>
-            </ul>
-          </div>
+          <p class="footer-bottom">
+            © 2026 LA-Studio · Byggd för hand i HTML, CSS och JavaScript
+          </p>
         </div>
       </footer>
     </main>
 
+    <!-- Effektväljare -->
+    <div class="perf-widget">
+      <button
+        class="perf-toggle"
+        id="perf-toggle"
+        aria-label="Välj effektläge"
+        aria-expanded="false"
+        aria-controls="perf-panel"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3"></path>
+          <path d="M1 14h6M9 8h6M17 16h6"></path>
+        </svg>
+      </button>
+      <div class="perf-panel" id="perf-panel">
+        <p class="perf-panel__title">Effektläge</p>
+        <label>
+          <input type="radio" name="perf" value="essential" />
+          <span><strong>Essential</strong><br />Minimala effekter – snabbast</span>
+        </label>
+        <label>
+          <input type="radio" name="perf" value="balanced" />
+          <span><strong>Balanced</strong><br />Utan tunga effekter – bra för äldre datorer</span>
+        </label>
+        <label>
+          <input type="radio" name="perf" value="cinematic" />
+          <span><strong>Cinematic</strong><br />Alla effekter – animerad gradient</span>
+        </label>
+      </div>
+    </div>
+
     <script src="gradient.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script src="main.js"></script>
+    <script src="chat.js"></script>
   </body>
 </html>
