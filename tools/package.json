@@ -1,0 +1,12 @@
+{
+  "name": "albany-tools",
+  "private": true,
+  "description": "Verktyg för Albany: bilder (sharp) och sidbygge. Sidan själv behöver inget byggsteg.",
+  "scripts": {
+    "bilder": "node bilder.cjs",
+    "build": "node build.cjs"
+  },
+  "devDependencies": {
+    "sharp": "^0.34.0"
+  }
+}

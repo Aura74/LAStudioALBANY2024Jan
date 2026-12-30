@@ -1,0 +1,15 @@
+[
+  { "key": "hero", "typ": "hjalte", "fil": "Kilchurn Castle C15th, Loch Awe - geograph.org.uk - 7618041.jpg", "fx": 0.41, "fy": 0.55, "alt": "Ruinen Kilchurn Castle vid Loch Awe i gryningen, med berg och moln som speglar sig i det stilla vattnet." },
+  { "key": "doune", "fil": "Scotland-2016-Aerial-Doune Castle (and Castle keeper's cottage).jpg", "fx": 0.57, "fy": 0.5, "alt": "Doune Castle från luften: höga murar runt en gräsbevuxen borggård, omgiven av skog vid floden." },
+  { "key": "stirling", "fil": "Stirling Castle Aerial Photo.jpg", "fx": 0.44, "fy": 0.6, "alt": "Stirling Castle från luften, med palatset och den ljusa stora salen på klippan ovanför åkrarna." },
+  { "key": "falkland", "fil": "Falkland Palace from the NW.jpg", "fx": 0.62, "fy": 0.5, "alt": "Falkland Palace sett från trädgården: en lång stenbyggnad med ett runt torn med spetsigt tak." },
+  { "key": "edinburgh", "fil": "Edinburgh Castle from the North.JPG", "fx": 0.75, "fy": 0.45, "ton": "dampad", "alt": "Edinburgh Castle högst upp på Castle Rock, sett från norr över parkens träd." },
+  { "key": "caerlaverock", "fil": "Caerlaverock Castle 2016.jpg", "fx": 0.62, "fy": 0.5, "alt": "Caerlaverock Castle: röda sandstensmurar och ett runt hörntorn som reser sig ur vallgraven." },
+  { "key": "kilchurn", "fil": "Kilchurn Castle C15th, Loch Awe - geograph.org.uk - 7618041.jpg", "fx": 0.41, "fy": 0.55, "alt": "Ruinen Kilchurn Castle på sin udde i Loch Awe, med bergen bakom och spegelbilden i vattnet." },
+  { "key": "glamis", "fil": "Glamis Castle - geograph.org.uk - 7848853.jpg", "fx": 0.48, "fy": 0.5, "alt": "Glamis Castle: ett högt slott i rödaktig sten med många torn och spiror bakom en gräsmatta." },
+  { "key": "dunnottar", "fil": "Dunnottar Castle, ruin.jpg", "fx": 0.47, "fy": 0.45, "ton": "dampad", "alt": "Ruinerna av Dunnottar Castle på en brant klippudde som skjuter ut i Nordsjön." },
+  { "key": "craigievar", "fil": "Craigievar Doocot and Castle - geograph.org.uk - 7846018.jpg", "fx": 0.63, "fy": 0.45, "alt": "Craigievar Castle: ett högt, rosa putsat tornhus med hängtorn, bakom ett runt duvslag i sten." },
+  { "key": "urquhart", "fil": "Urquhart Castle Tower House 2.jpg", "fx": 0.66, "fy": 0.45, "ton": "dampad", "alt": "Det raserade Grant-tornet på Urquhart Castle, med Loch Ness i bakgrunden." },
+  { "key": "eilean-donan", "fil": "Eilean Donan Castle, Scotland - Jan 2011.jpg", "fx": 0.45, "fy": 0.5, "alt": "Eilean Donan på sin lilla ö, med stenbron till höger och borgen speglad i det stilla vattnet." },
+  { "key": "dunrobin", "fil": "Dunrobin Castle -Sutherland -Scotland-26May2008 (2).jpg", "upphov": "jack_spellingbacon, beskuren av Snowmanradio", "fx": 0.6, "fy": 0.4, "ton": "dampad", "alt": "Dunrobin Castle: ett ljust slott med spetsiga torn ovanför en formklippt trädgård." }
+]

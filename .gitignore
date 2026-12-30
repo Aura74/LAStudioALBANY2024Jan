@@ -1,0 +1,7 @@
+# API-nycklar får aldrig committas — Google spärrar nycklar
+# som upptäcks i publika GitHub-repon (hände 2026-07-08)
+apikey.js
+
+# Verktygens paket och hämtade original (skapas igen med npm install / node tools/bilder.cjs)
+tools/node_modules/
+tools/.cache/
